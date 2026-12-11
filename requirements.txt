@@ -1,4 +1,4 @@
-# CIS 6270 Project 1 — Group 2
+# BDG — pinned experiment environment
 #
 # Versions are PINNED TO WHAT PRODUCED THE COMMITTED RESULTS, not to the latest
 # release. Every cell under results/ records its own torch and CUDA build in
