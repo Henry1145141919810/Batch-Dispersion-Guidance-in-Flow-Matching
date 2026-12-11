@@ -1,7 +1,7 @@
 {
   "sources": {
     "data/qm9.pt": "56b8e55446ef8b403ba9b054aa944b02be593c7822d9b5efa669d4de27065bcd",
-    "proj1/m2/blade_bundle/dfb500.npz": "00c7dfec02077409e555be98018a6da1a214b3df64625ad7b726c76c9d9df446"
+    "bdg/dna/bundle/dfb500.npz": "00c7dfec02077409e555be98018a6da1a214b3df64625ad7b726c76c9d9df446"
   },
   "properties": {
     "mu": {

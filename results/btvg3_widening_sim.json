@@ -1,6 +1,6 @@
 {
  "prov": {
-  "script": "proj1/scripts/btvg3_widening_sim.py",
+  "script": "bdg/scripts/btvg3_widening_sim.py",
   "script_md5": "226bc6cb97d5335042a29cb92f2b467a",
   "glob": "results/full/v2/n5000/seed*/*.permol.pt",
   "n_cells": 45,

@@ -1,7 +1,7 @@
 """Measure the real per-molecule cost of each guidance arm on fm_v1.
 
 Answers "how long does the guidance cross product actually take?" with
-measurements instead of the 3-6x multiplier I inferred from call counting.
+measurements instead of the 3-6x multiplier estimated from call counting.
 
     python results/bench/time_guided.py
 
@@ -18,11 +18,11 @@ import time
 import torch
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-sys.path.insert(0, os.path.join(ROOT, "proj1", "src"))
+sys.path.insert(0, os.path.join(ROOT, "bdg", "src"))
 from models.egnn import EGNNVelocity  # noqa: E402
 from guidance import Cost, fm_posterior, guidance_field  # noqa: E402
 from sampling import initial_noise  # noqa: E402
-sys.path.insert(0, os.path.join(ROOT, "proj1", "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "bdg", "scripts"))
 from m1_signed_bias import PhysicalProperty  # noqa: E402
 
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
@@ -40,7 +40,7 @@ def main():
     for p in net.parameters():
         p.requires_grad_(False)
 
-    gpath = os.path.join(ROOT, "proj1", "checkpoints", "f_A_mu.pt")
+    gpath = os.path.join(ROOT, "bdg", "checkpoints", "f_A_mu.pt")
     guide = PhysicalProperty(gpath, len(types), DEV)
     print("guide: f_A_mu (EGNNScalar), physical units")
 

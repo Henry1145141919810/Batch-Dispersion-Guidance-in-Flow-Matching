@@ -1,0 +1,13 @@
+# Checkpoints and arrays are distributed through the GitHub Release (see weights/README.md)
+*.ckpt
+*.pt
+*.pth
+*.npz
+*.h5
+
+data/
+results/raw/
+dna/ckpt/
+*.log
+wandb/
+lightning_logs/

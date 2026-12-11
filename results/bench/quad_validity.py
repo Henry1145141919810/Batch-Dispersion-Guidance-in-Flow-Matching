@@ -34,8 +34,8 @@ import argparse
 import torch
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-sys.path.insert(0, os.path.join(ROOT, "proj1", "src"))
-sys.path.insert(0, os.path.join(ROOT, "proj1", "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "bdg", "src"))
+sys.path.insert(0, os.path.join(ROOT, "bdg", "scripts"))
 from guidance import (fm_posterior, hutchinson_tr_H_Sigma,  # noqa: E402
                       trace_scale)
 from models.egnn import EGNNVelocity, zero_com  # noqa: E402
@@ -61,7 +61,7 @@ def main():
     net.load_state_dict(ck["ema"])
     for p in net.parameters():
         p.requires_grad_(False)
-    gpath = os.path.join(ROOT, "proj1", "checkpoints", args.guide)
+    gpath = os.path.join(ROOT, "bdg", "checkpoints", args.guide)
     gck = torch.load(gpath, map_location="cpu", weights_only=False)
     print("guide: %s  arch=%s  val MAE=%.4f\n"
           % (args.guide, gck.get("arch", "egnn"), gck["val_mae"]))

@@ -57,7 +57,7 @@
  "prov": {
   "gen": "our flow-matching EGNN (this project), EMA",
   "gen_md5": "a190ac8394902027d4a951f8d30e8c5c",
-  "gen_args": "/vast/projects/ajw/wharton/hyhuang/cgm/proj1/checkpoints/fm_last.pt",
+  "gen_args": "bdg/checkpoints/fm_last.pt",
   "epoch": 1500,
   "path": "linear flow path, independent Gaussian noise",
   "fm_md5": "a190ac8394902027d4a951f8d30e8c5c",

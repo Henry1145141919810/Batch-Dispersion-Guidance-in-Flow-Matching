@@ -1,6 +1,6 @@
 {
  "prov": {
-  "script": "proj1/scripts/full_metric_q50_q90_with_bdg.py",
+  "script": "bdg/scripts/full_metric_q50_q90_with_bdg.py",
   "script_md5": "3412b2e0d872865c84857614dc3797aa",
   "selection": "best in_band over each arm's swept axis; NO chemistry floor",
   "comparators": "fm_last.pt a190ac83, n=512, seed 20260921, window 0.5",

@@ -106,7 +106,7 @@
  "source_seed": 20260922,
  "source_n": 512,
  "source_batch": 128,
- "source_dir": "/vast/projects/ajw/wharton/hyhuang/cgm/results/transfer_equifm/compare",
+ "source_dir": "results/transfer_equifm/compare",
  "grid": "native",
  "tau_max_guide": 0.5,
  "grid_strengths": [

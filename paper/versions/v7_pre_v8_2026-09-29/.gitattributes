@@ -1,2 +1,0 @@
-# Preserve original archive bytes, including historical whitespace.
-* -text -whitespace

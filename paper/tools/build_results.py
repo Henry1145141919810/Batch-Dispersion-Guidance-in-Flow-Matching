@@ -21,8 +21,8 @@ from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[2]
 PAPER = ROOT / 'paper'
-sys.path.insert(0, str(ROOT / 'proj1/scripts'))
-sys.path.insert(0, str(ROOT / 'proj1/m2'))
+sys.path.insert(0, str(ROOT / 'bdg/scripts'))
+sys.path.insert(0, str(ROOT / 'bdg/dna'))
 import v3_final_summary as V
 import m2_v3_results as M
 

@@ -1,6 +1,6 @@
 {
  "prov": {
-  "script": "proj1/scripts/bdg_vs_literature_table.py",
+  "script": "bdg/scripts/bdg_vs_literature_table.py",
   "script_md5": "0202bea2fe3ef29e0b39b280b6e8cbbe",
   "port_generator": "fm_ema.pt e19ccc06",
   "v2_generator": "fm_last.pt a190ac83",

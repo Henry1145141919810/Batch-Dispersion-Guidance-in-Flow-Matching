@@ -1,192 +1,52 @@
-# ---------------------------------------------------------------- environments
-.venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
 
-# ---------------------------------------------------------------- raw data
-# 430 MB, and fully regenerable: proj1/scripts/prepare_qm9.py rebuilds
-# data/qm9.pt from the GDB-9 download. Never commit it.
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# QM9 data: created by bdg/scripts/download_qm9.py and prepare_qm9.py
 data/
 
-# ---------------------------------------------------------------- cluster pulls
-# 582 MB of checkpoints-with-optimiser-state and job logs synced off Betty.
-# The inference-ready weights live in weights/ instead (see weights/README.md).
-betty_pull/
+# Model weights: attached to the GitHub Release, fetched by bdg/scripts/download_weights.py
+weights/*.pt
+weights/EDMsecond/
+weights/deepflybrain/*.hdf5
 
-# ---------------------------------------------------------------- vendored repos
-# Cloned reference implementations used for the prior-art audit, ~146 MB
-# including a 75 MB log. Read-only references, not our code.
-#
-# TWO SUBTREES ARE EXEMPT AND MUST STAY TRACKED. `proj1/src/external/
-# tfg_assets.py` loads model definitions and checkpoints from them at import
-# time, so the transfer experiment -- the gate script, the sweep and all 61
-# backend gates -- does not run at all from a fresh clone without them. They
-# were ignored until 22 Sep 2026, which made the whole harness reproducible
-# only on the machine that wrote it. ~105 MB, deliberately committed; see
-# audit/fa_fb_search/PROVENANCE.md for origin, commit and licence.
-#
-# Un-ignoring a subtree needs its parents re-included first: git does not
-# descend into an excluded directory, so `!audit/fa_fb_search/TFG/` alone
-# would do nothing.
-audit/*
-!audit/fa_fb_search/
-audit/fa_fb_search/*
-!audit/fa_fb_search/PROVENANCE.md
-!audit/fa_fb_search/TFG/
-!audit/fa_fb_search/OC-Flow/
+# Third-party assets fetched by bdg/scripts/fetch_equifm_assets.py and fetch_tfg_assets.py
+third_party/equifm/
+third_party/TFG/**/logs.txt
+third_party/TFG/*.html
 
-# ...but not TFG's own training logs or the scraped Drive listings. The log
-# alone is 79 MB -- three quarters of the subtree, and of no use to anyone
-# reading this repository. Nothing in proj1/ opens either.
-audit/fa_fb_search/TFG/**/logs.txt
-audit/fa_fb_search/TFG/*.html
-
-# The BDG review's evidence (25 Sep 2026): every math check, data check,
-# defence script and the full agent record that docs/methods/BDG_REVIEW.md
-# cites as its provenance. ~2.4 MB of scripts and JSON. Tracked so that the
-# review's numbers can be re-run from a clone, not only from the machine
-# that produced them.
-!audit/bdg_review/
-
-# The 20 Sep exploration that produced TOP6_GUIDANCE_RECOMMENDATIONS.md (eight
-# small experiments + their JSON). Tracked since 21 Sep as "top guidance new/"
-# at the root; moved here on 27 Sep 2026 beside its sibling studies.
-!audit/top_guidance_2026/
-
-# ---------------------------------------------------------------- scratch
-tmp/
-scratch_schnet/
-output/
-code_*.tgz
-
-# Transfer-experiment cells pulled from Betty (12 MB, mostly *.permol.pt).
-# Ignored until 27 Sep only by accident, through a bare `transfer/` pattern
-# meant for the old root scratch folder; stated explicitly now that the
-# folder is gone, so the behaviour does not change. Tracking the JSONs is a
-# separate decision.
+# Large or regenerable experiment outputs
+*.permol.pt
+results/**/*.pt
 results/transfer/
-
-# ---------------------------------------------------------------- tarballs
-# Everything shipped to or pulled from Betty, and the packages built for
-# teammates. Grouped here on 27 Sep 2026 (they used to pile up in the root);
-# bundles/README.md says what each subfolder holds and which code_vN is next.
-bundles/*
-!bundles/README.md
-
-# ---------------------------------------------------------------- Claude worktrees
-# Workflow agents check out temporary worktrees here. One was committed as a
-# gitlink by accident on 26 Sep; never track them.
-.claude/worktrees/
-
-# ---------------------------------------------------------------- local-only docs
-# Brainstorms, dropped ideas, superseded reviews and the cluster guide (which
-# contains absolute /vast paths). Kept on disk for reference. Six of the eight
-# are cited from tracked docs (three from docs/methods/GUIDANCE_METHODS_INDEX.md
-# section 3, with the reason each was dropped); FM_BASE_MODEL_DIAGNOSIS_PLAN and
-# INFERENCE_TIME_GUIDANCE_AGENT_HANDOFF are cited from none. archive/INDEX.md
-# has the full map. Since 27 Sep it also holds the old root scratch folders (_ship, transfer,
-# output, tmp) and the extracted EDM/EEGSDE paper text; archive/INDEX.md lists them.
-archive/
-
-# ---------------------------------------------------------------- large binaries
-# Sample dumps from the benchmark runs: results/bench is ~287 MB, almost all of
-# it .pt tensors that are regenerable from the JSON + a seed. The JSONs ARE
-# committed -- they are the experimental record.
-results/bench/**/*.pt
-results/bench/audit*/
 results/sweep_smoke/
 results/sweep_unguided/
-proj1/checkpoints/*.pt
-proj1/logs/
-
-# ...but keep the inference-ready weights we publish deliberately
-!weights/*.pt
-
-# ---------------------------------------------------------------- build artefacts
-*.tar.gz
-*.tgz
-
-# ---------------------------------------------------------------- reference papers
-# Downloaded PDFs of the prior-art we compare against (~31 MB). Cited properly
-# in docs/methods/GUIDANCE_METHODS_INDEX.md; no need to redistribute them.
+results/bench/audit*/
 results/bench/papers/
-
-# ---------------------------------------------------------------- bulk benchmark dumps
-# results/bench holds ~287 MB, mostly per-sample dumps from the base-model
-# benchmark: each *_euler_s*.json / *_heun_s*.json is ~2 MB of per-molecule
-# records. The HEADLINE numbers they produced are in
-# docs/results/BASE_MODEL_BENCHMARK.md, and the analysis scripts that rebuild
-# them are kept. The dumps themselves are regenerable from a seed.
+results/bench/rescored/
 results/bench/*_euler_*.json
 results/bench/*_heun_*.json
-results/bench/rescored/
 results/bench/dataset_smiles.json
 results/bench/conv_*.json
 results/bench/calib_*.json
 results/bench/ep0*.json
 results/bench/ep1*.json
-
-# ---------------------------------------------------------------- third-party weights
-# TFG's released EDMsecond generator, 21 MB, used by the transfer experiment.
-# NOT ours to redistribute, and one command rebuilds it:
-#   python proj1/scripts/fetch_tfg_assets.py --models EDMsecond
-weights/EDMsecond/
-
-# ---------------------------------------------------------------- extracted paper text
-# Full text dumps of EDM and EEGSDE, produced while verifying the dist
-# protocol's citations. Third-party copyrighted text; the quotes we rely on are
-# reproduced with their section numbers in docs/protocol/DIST_PROTOCOL.md.
-# They now sit in archive/paper_text/; the patterns stay in case they are
-# regenerated anywhere else.
-edm_full.txt
-eegsde_full.txt
-
-# ---------------------------------------------------------------- derived caches
-# f_B's predictions on the 13,083 real test molecules, rebuilt in ~1 min by
-# dist_report.py whenever they are missing.
-results/dist_fB_test_*.pt
-
-# ---------------------------------------------------------------- cluster logs
 logs/
+tmp/
+output/
 
-# ---------------------------------------------------- modality 2 artefacts
-# Checkpoints are regenerable from proj1/m2/simplex_fm.py and are tens of MB.
-proj1/m2/ckpt/
-proj1/m2/logs/
-proj1/m2/*.bak_*
-# The bundle directory IS tracked (blade needs it); the tarball duplicates it.
-proj1/m2/blade_bundle.tgz
-
-# a build artefact: 35 MB of weights already tracked under audit/ and weights/
-# (now in bundles/packages/, with the two Sep 20 training packages that were
-# tracked at the root by mistake)
-bobo_v3_benchmark.zip
+# Archives
 *.zip
-
-# editor state
-.vscode/
-
-# Per-cell sample tensors: the generated molecules/sequences themselves.
-# ~300 MB, which would quadruple the repo for every clone, so they stay on
-# blade at /scratch2/boboli/projects/cis6270-project1-group2/results/.
-# The stats JSONs beside them ARE tracked, so every reported number is here.
-# M2 samples regenerate EXACTLY from the seed (verified bit-for-bit,
-# ~1.2 min/cell): proj1/m2/backfill_samples.py replays a cell, checks the
-# regenerated JSON matches the committed one, and only then writes the samples.
-*.permol.pt
-
-# DeepFlyBrain's published weights: 12.9 MB of third-party model, not ours to
-# vendor. proj1/m2/deepflybrain.py carries the Zenodo URL and the md5 it checks
-# against, so a fresh clone fetches it in one command:
-#   curl -sL -o weights/deepflybrain/DeepFlyBrain.hdf5 \
-#     "https://zenodo.org/record/5153337/files/DeepFlyBrain.hdf5?download=1"
-weights/deepflybrain/*.hdf5
-
-# Scratch output from an AI assistant session: deck exports and previews that
-# were superseded by slides/. Nothing here is cited and the folder name does not
-# belong in a graded repository, so `git add -A` must not pick it up.
-Claude outputs/
-SUBMISSION_CIS6270_Project1_Group2.zip
-
-# Generated historical submission snapshot (preserved in Git history)
-/SUBMISSION_CIS6270_Project1_Group2/
+*.tgz
+*.tar.gz
+*.tar.bz2

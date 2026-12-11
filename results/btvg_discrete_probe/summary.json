@@ -1,5 +1,5 @@
 {
-  "protocol": "docs/methods/BTVG_EVOLUTION_AFTER_CHEM_GUARD.md: locked one-edit diagnostic",
+  "protocol": "BTVG_EVOLUTION_AFTER_CHEM_GUARD.md: locked one-edit diagnostic",
   "script_sha256": "8c1bfd81fe82aafb507653b7967824dfb7c113b75c4c2181a1393cd802f15dac",
   "real_data_parity": {
     "n": 133885,

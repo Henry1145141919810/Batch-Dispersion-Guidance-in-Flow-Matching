@@ -13,7 +13,7 @@ OUT = ROOT/'paper/figs'
 
 def build():
     qpath=ROOT/'data/qm9.pt'
-    dpath=ROOT/'proj1/m2/blade_bundle/dfb500.npz'
+    dpath=ROOT/'bdg/dna/bundle/dfb500.npz'
     q=torch.load(qpath,map_location='cpu',weights_only=False)
     tok=np.load(dpath)['train']
     dna={'gc':((tok==1)|(tok==2)).mean(1), 'cpg':((tok[:,:-1]==1)&(tok[:,1:]==2)).mean(1)}

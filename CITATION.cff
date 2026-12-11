@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the paper."
+title: "BDG: Batch-Dispersion Guidance for Property-Band Generation"
+type: software
+authors:
+  - family-names: Li
+    given-names: Bobo
+    affiliation: University of Pennsylvania
+  - family-names: Huang
+    given-names: Henry
+    affiliation: University of Pennsylvania
+license: MIT
+repository-code: "https://github.com/Henry1145141919810/Batch-Dispersion-Guidance-in-Flow-Matching"
+version: "1.0"
+date-released: "2026-12-11"
+keywords:
+  - guidance
+  - flow matching
+  - diffusion models
+  - molecule generation
+  - QM9
+  - regulatory DNA
+preferred-citation:
+  type: article
+  title: "BDG: Batch-Dispersion Guidance for Property-Band Generation"
+  authors:
+    - family-names: Li
+      given-names: Bobo
+    - family-names: Huang
+      given-names: Henry
+  year: 2026
+  status: preprint
+  url: "https://github.com/Henry1145141919810/Batch-Dispersion-Guidance-in-Flow-Matching"

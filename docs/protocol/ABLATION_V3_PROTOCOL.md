@@ -5,7 +5,7 @@ document governs `--stage v3abl` only. The headline is
 [FULL_RUN_V3_PROTOCOL.md](FULL_RUN_V3_PROTOCOL.md), and everything this stage
 does not override is inherited from it.
 
-**Final form, 26 Sep (Henry).** This stage runs the **same n and the same
+**Final form, 26 Sep.** This stage runs the **same n and the same
 three seeds** as the headline. Two earlier same-day drafts had it smaller —
 one seed, then a smaller n as well — and both are withdrawn. What they were
 working around was that `n` used to be the only thing separating the two
@@ -41,7 +41,7 @@ is wrong.
 
 **This stage is much the LARGER of the two** — 17 arms at two strengths
 against 7 arms at one, so roughly **3× the headline's cost** (at n = 2000:
-~50 GPU-h against ~15; see [V3_POWER.md](../results/V3_POWER.md)). That is why
+~50 GPU-h against ~15; see V3_POWER.md). That is why
 `submit_v3.sh` defaults to the headline and leaves this for a second window,
 once the headline's `[timing]` lines have settled the real per-pass rate.
 
@@ -68,7 +68,7 @@ check on the whole harness.
 The headline fixes **w = 1 for every arm** and keeps the caveat that equal `w`
 is equal *dial setting*, not equal *force* (headline §2.2). Normalising the
 strengths instead — equalising applied correction share, or chemistry cost, or
-renormalising the field — was considered and **declined** (Henry, 26 Sep). The
+renormalising the field — was considered and **declined** (26 Sep). The
 headline is unchanged.
 
 This stage sweeps **w ∈ {1, 4}**, and not for coverage. It is the control the
@@ -76,7 +76,7 @@ BDG confound needs.
 
 **The algebra, read off the code.** BDG's numerator is
 `num_i = (y − F_i − c) − η·e·(F_i − F̄)`, and
-[`sampling.py:595-597`](../../proj1/src/sampling.py#L595-L597) multiplies the
+[`sampling.py:595-597`](../../bdg/src/sampling.py#L595-L597) multiplies the
 whole guidance field by `w`. Grouping the terms:
 
 > **correction ∝ w · [ (y − c − F̄) − w_eff·(F_i − F̄) ] / den**, with
@@ -96,10 +96,10 @@ something of its own.
 
 **⚠️ A w = 4 row may be clip-limited rather than controller-limited, and you
 must check before reading it.** The correction passes a velocity-relative clip
-that is applied **after** `w` ([`sampling.py:598-602`](../../proj1/src/sampling.py#L598-L602)).
+that is applied **after** `w` ([`sampling.py:598-602`](../../bdg/src/sampling.py#L598-L602)).
 At τ_mult 0.5 the measured `w_eff` is already of order **10³**, with **2516**
 clipped sample steps against `plug`'s 884
-([BDG_LADDER_MEASURED.md](../results/BDG_LADDER_MEASURED.md)). Quadrupling `w`
+(BDG_LADDER_MEASURED.md). Quadrupling `w`
 on a request the clip is already truncating may change nothing except how much
 is thrown away.
 
@@ -108,7 +108,7 @@ strengths before attributing any w = 1 → w = 4 difference to strength**, and
 if the clipped count rises while the metrics do not move, report the rung as
 clip-limited rather than as evidence about the controller. The clip cannot
 simply be widened: removing it produced 222 non-finite samples against 0
-([CLIP_PILOT.md](../results/CLIP_PILOT.md)).
+(CLIP_PILOT.md).
 
 **Tables are per strength.** `v3_table.py` refuses to pool cells whose `w`
 disagrees — averaging w = 1 and w = 4 would average the axis this stage exists
@@ -149,7 +149,7 @@ writes, especially if the operator picked a large n.
 ## 3. What the grid is expected to show, before it runs
 
 Measured on real trajectories at this run's own configuration
-([BDG_LADDER_MEASURED.md](../results/BDG_LADDER_MEASURED.md)), η = 4:
+(BDG_LADDER_MEASURED.md), η = 4:
 
 | | τ_mult 0.5 | 0.75 | 1.0 | 1.5 |
 |---|---|---|---|---|
@@ -196,7 +196,7 @@ not have done**, since `w` scales the mean and deviation terms together while
 **Cannot, and must not be claimed:**
 
 - **That any rung beat `plug`, `tmpd`, `lgd_mc` or `tfg` — from this stage
-  alone.** There is **no comparison arm here** (Henry, 26 Sep, explicitly
+  alone.** There is **no comparison arm here** (26 Sep, explicitly
   declined), so the grid is primarily read against itself. What *has* changed
   is that the headline's `plug` is now at the **same n, the same three seeds
   and the same property pair**, in the sibling stage tree — so a comparison
@@ -211,7 +211,7 @@ not have done**, since `w` scales the mean and deviation terms together while
   z is **not** selection-adjusted.
 - **A difference smaller than the run can resolve.** The resolvable difference
   is set by the n the operator chose — see
-  [V3_POWER.md](../results/V3_POWER.md) — and this stage's 17-way selection
+  V3_POWER.md — and this stage's 17-way selection
   makes its own threshold wider than the headline's at the same n. Report the
   minimum detectable difference beside a null.
 - **That a rung's result came from the controller rather than the clip**
@@ -239,7 +239,7 @@ not have done**, since `w` scales the mean and deviation terms together while
 ## 5. Running it
 
 ```
-V3_N=<n> bash proj1/cluster/submit_v3.sh ablation
+V3_N=<n> bash bdg/cluster/submit_v3.sh ablation
 ```
 
 **`V3_N` is required and must match the headline's** — that is what makes the
@@ -255,9 +255,9 @@ job file (backends × properties × seeds) rather than typed.
 |---|---|
 | stage | `transfer_sweep.py --stage v3abl` |
 | grid | `V3_ABL_ETAS` × `V3_ABL_TAU_MULTS` in `transfer_sweep.py` |
-| arms literal | `ABL_ARMS` in `proj1/cluster/v3_run.slurm` |
+| arms literal | `ABL_ARMS` in `bdg/cluster/v3_run.slurm` |
 | cells | `results/v3/<backend>/v3abl/n<N>/seed<S>/tr__*.json` |
 | strengths | `V3_ABL_WS` in `transfer_sweep.py` |
 | tables | `v3_table.py --stage v3abl --n <n> --w 1` and `--w 4` → `V3_RESULTS_ABL_w1*.md`, `V3_RESULTS_ABL_w4*.md`. Pooling the two is refused |
-| power | [V3_POWER.md](../results/V3_POWER.md) |
-| gates | `proj1/tests/test_v3.py` |
+| power | V3_POWER.md |
+| gates | `bdg/tests/test_v3.py` |

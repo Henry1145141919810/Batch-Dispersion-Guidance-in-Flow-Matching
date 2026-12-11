@@ -633,7 +633,7 @@
       65381
     ],
     "device": "cuda",
-    "checkpoint": "C:\\Users\\mooooonesy\\Downloads\\pennstuff\\cis 6270\\Project 1\\betty_pull\\fm_last.pt",
+    "checkpoint": "betty_pull\\fm_last.pt",
     "checkpoint_sha256": "31a4e915e0588a4e5068fff2ec7ee8def98ed285ac331c5434b3b7baf356e782",
     "note": "Unguided validation trajectories; active means correction norm > 1e-7. No inference about molecular benefit, no terminal guarantees. Geometry correction is an offline control only."
   }

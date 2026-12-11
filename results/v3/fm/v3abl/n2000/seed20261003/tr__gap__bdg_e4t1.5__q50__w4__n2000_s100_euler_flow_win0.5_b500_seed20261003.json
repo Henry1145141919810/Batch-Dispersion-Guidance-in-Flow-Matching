@@ -57,7 +57,7 @@
  "prov": {
   "gen": "our flow-matching EGNN (this project), EMA",
   "gen_md5": "e19ccc06cc1619ab538aaaaed15f08d6",
-  "gen_args": "/scratch2/boboli/projects/cis6270-project1-group2/weights/fm_ema.pt",
+  "gen_args": "weights/fm_ema.pt",
   "epoch": 1500,
   "path": "linear flow path, independent Gaussian noise",
   "fm_md5": "e19ccc06cc1619ab538aaaaed15f08d6",

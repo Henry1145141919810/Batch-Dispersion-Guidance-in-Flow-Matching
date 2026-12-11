@@ -25,8 +25,8 @@ alone.**
 Concretely:
 
 ```bash
-python proj1/scripts/train_fm.py        --split train_a    # generator
-python proj1/scripts/train_diffusion.py --split train_a    # generator
+python bdg/scripts/train_fm.py        --split train_a    # generator
+python bdg/scripts/train_diffusion.py --split train_a    # generator
 # the predictors are trained in the main project, not in the shipping packages:
 #   train_predictor.py --split train_a --prop mu     # f_A
 #   train_predictor.py --split train_b --prop mu     # f_B
@@ -91,7 +91,7 @@ effect is small"* — and then be asked to prove it, which needs a novelty study
 
 ### 3. The leak argument, which is weaker than it sounds
 
-`PROJECT_GUIDE.md` section 4.1 says a generator trained on both halves produces samples the
+The pre-registered protocol says a generator trained on both halves produces samples the
 oracle scores "optimistically."
 
 **Think that through before repeating it.** If the generator emits a near-copy of a `train_b`
@@ -127,7 +127,6 @@ It gets raised, argued and written down *before* compute is spent.
   fairly be measured against, may never write a deliverable, and leaves the OLD model sitting
   on disk under the right filename. Exits non-zero; `--fresh` is the deliberate override.
 - this file, referenced from that warning
-- the shipping packages' `README_FIRST.md` and `AGENT_BRIEF.md` list the split as a hard invariant
 
 ---
 

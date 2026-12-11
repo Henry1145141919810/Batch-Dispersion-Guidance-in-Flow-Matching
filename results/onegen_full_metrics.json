@@ -1,6 +1,6 @@
 {
  "prov": {
-  "script": "proj1/scripts/onegen_full_metrics.py",
+  "script": "bdg/scripts/onegen_full_metrics.py",
   "script_md5": "ebbcaae8661d4584efb2fb225ad0ec3c",
   "generator": "weights/fm_ema.pt e19ccc06",
   "n": 256,

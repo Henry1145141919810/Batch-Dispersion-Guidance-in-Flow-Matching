@@ -2,8 +2,8 @@
 
 The previous gate file passed under seven deliberately broken implementations.
 This runs the same idea against the current exact gates: each mutation below
-MUST make at least one of proj1/tests/test_arms_exact.py or
-proj1/tests/test_v2_arms.py fail. A mutation that survives means no gate
+MUST make at least one of bdg/tests/test_arms_exact.py or
+bdg/tests/test_v2_arms.py fail. A mutation that survives means no gate
 constrains that factor.
 
 The v2 block includes "drop the Hessian term in grad V_F", which is not a
@@ -27,11 +27,11 @@ PY = os.path.abspath(".venv/Scripts/python.exe")
 
 # Paths RELATIVE to a project root, resolved against the sandbox copy below.
 # Nothing here ever names the working tree, which is the point of D18.
-SRC_REL = "proj1/src/guidance.py"
-SAMPLING_REL = "proj1/src/sampling.py"
-TEST_REL = ["proj1/tests/test_arms_exact.py", "proj1/tests/test_v2_arms.py"]
+SRC_REL = "bdg/src/guidance.py"
+SAMPLING_REL = "bdg/src/sampling.py"
+TEST_REL = ["bdg/tests/test_arms_exact.py", "bdg/tests/test_v2_arms.py"]
 
-SANDBOX = None          # set by main(); a temp copy of proj1/{src,scripts,tests}
+SANDBOX = None          # set by main(); a temp copy of bdg/{src,scripts,tests}
 
 
 def _p(rel):
@@ -187,8 +187,8 @@ def main():
     global SANDBOX
     SANDBOX = tempfile.mkdtemp(prefix="mutation_sandbox_")
     for sub in ("src", "scripts", "tests"):
-        shutil.copytree(os.path.abspath(os.path.join("proj1", sub)),
-                        os.path.join(SANDBOX, "proj1", sub),
+        shutil.copytree(os.path.abspath(os.path.join("bdg", sub)),
+                        os.path.join(SANDBOX, "bdg", sub),
                         ignore=shutil.ignore_patterns("__pycache__"))
     print("sandbox: %s" % SANDBOX)
     print("the working tree is never written to by this script\n")

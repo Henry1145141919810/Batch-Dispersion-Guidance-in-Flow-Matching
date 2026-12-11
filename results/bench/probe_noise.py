@@ -21,8 +21,8 @@ import sys
 import torch
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-sys.path.insert(0, os.path.join(ROOT, "proj1", "src"))
-sys.path.insert(0, os.path.join(ROOT, "proj1", "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "bdg", "src"))
+sys.path.insert(0, os.path.join(ROOT, "bdg", "scripts"))
 from guidance import fm_posterior, hutchinson_tr_H_Sigma, sigma_times_vector  # noqa: E402
 from models.egnn import EGNNVelocity, zero_com  # noqa: E402
 from m1_signed_bias import PhysicalProperty  # noqa: E402
@@ -40,7 +40,7 @@ def main():
     net.load_state_dict(ck["ema"])
     for p in net.parameters():
         p.requires_grad_(False)
-    f_A = PhysicalProperty(os.path.join(ROOT, "proj1", "checkpoints", "f_A_mu.pt"),
+    f_A = PhysicalProperty(os.path.join(ROOT, "bdg", "checkpoints", "f_A_mu.pt"),
                            len(types), DEV)
 
     g = torch.Generator().manual_seed(5)

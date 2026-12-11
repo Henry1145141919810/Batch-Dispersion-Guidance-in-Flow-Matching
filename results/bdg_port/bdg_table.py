@@ -1,4 +1,4 @@
-"""Read the local BDG cells and answer the five questions the task asks.
+"""Read the local BDG cells and answer five questions about BDG.
 
 Every number here is recomputed from the per-molecule sidecars, not copied
 from the cell json, so a disagreement between the two is visible.
@@ -7,12 +7,12 @@ from the cell json, so a disagreement between the two is visible.
              quantity on the unguided cell at the SAME target. BDG servos the
              batch variance of f_A at the endpoint estimate, so sd(f_A) is
              what the controller actually acts on and sd(f_B) is whether that
-             control survives to the held-out evaluator. The handoff reports
+             control survives to the held-out evaluator. The design note reports
              one "sd/unguided" without saying which; both are printed.
   bias       mean(f_B) - mean(y), in units of delta.
   se         sqrt(p(1-p)/n) on in_band. This is the INDEPENDENT-sample se and
              it is UNDERSTATED for the bdg rows: all 256 trajectories are
-             coupled through F_bar and V_b (handoff open item 5).
+             coupled through F_bar and V_b (design-note open item 5).
 """
 import glob
 import json
@@ -70,7 +70,7 @@ def main():
     props = sorted({k[0] for k in rows})
     tgts = sorted({k[1] for k in rows})
     # FR3a-style floor, recomputed LOCALLY: 0.9 x this run's own unguided
-    # mol_stability at the same target. The handoff's 0.362109375 is 0.9 x an
+    # mol_stability at the same target. The design note's 0.362109375 is 0.9 x an
     # unguided screen from a DIFFERENT device, batch size and n, so it cannot
     # be used here.
     out = []

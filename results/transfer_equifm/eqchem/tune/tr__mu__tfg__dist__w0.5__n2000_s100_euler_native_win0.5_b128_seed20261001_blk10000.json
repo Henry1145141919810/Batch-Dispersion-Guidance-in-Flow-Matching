@@ -56,7 +56,7 @@
  "prov": {
   "gen": "EquiFM (Song et al. 2023), released EMA",
   "gen_md5": "89db17e7f793603866b3729b7bdd18d0",
-  "gen_args": "/vast/projects/ajw/wharton/hyhuang/cgm/audit/equifm_20260922/OC-Flow/molecule/equifm/args.pickle",
+  "gen_args": "third_party/equifm/OC-Flow/molecule/equifm/args.pickle",
   "path": "HB_path: coords linear+aligned, types VP (beta 0.1-20)",
   "fm_md5": "89db17e7f793603866b3729b7bdd18d0",
   "torch": "2.11.0+cu128",

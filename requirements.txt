@@ -2,7 +2,7 @@
 #
 # Versions are PINNED TO WHAT PRODUCED THE COMMITTED RESULTS, not to the latest
 # release. Every cell under results/ records its own torch and CUDA build in
-# `prov` (see docs/results/DATA_INDEX.md section 4), so a reader can check any
+# `prov` (see results/README.md), so a reader can check any
 # number against the environment that made it.
 #
 #   python 3.12.14
@@ -12,8 +12,8 @@
 #   pip install -r requirements.txt
 #
 # TORCH IS THE ONE LINE TO GET RIGHT. The pin below is the CUDA 12.8 build used
-# for every molecular result on this machine and on Betty's B200 slices. The
-# blade box ran cu130 for the same torch version; results agree. Pick the wheel
+# for every molecular result, on RTX-class GPUs and on B200 slices. A cu130
+# build of the same torch version gave the same results. Pick the wheel
 # that matches your driver -- the CPU build runs everything but is ~26x slower,
 # which turns a 10-minute sampling cell into four hours.
 #
@@ -27,35 +27,22 @@ rdkit==2026.3.6          # validity / stability / SMILES; the chemistry metrics
 matplotlib==3.11.2       # every figure in paper/figs/
 
 # ---- rebuilding the paper's tables and figures --------------------------
-# Not optional, and both were missing from this file. A reader who installed
-# exactly what it listed could not run the one command the submission points at
-# for figure generation:
 scipy==1.18.1            # paper/tools/build_results.py: spearmanr, for the
                          # gain-coverage correlation in the diagnostics block.
                          # Without it build_results.py stops at its imports, so
-                         # NO table and NO figure can be regenerated.
-pypdf==6.19.0            # paper/tools/pagecheck.py: counts main-text pages
-                         # against the assignment's five-page limit. It was
-                         # listed below as needed "only to rebuild the
-                         # revision-notes PDF, never to produce a result", which
-                         # is wrong -- it is the page-limit gate.
+                         # no table and no figure can be regenerated.
 
 # ---- fetching the borrowed assets ---------------------------------------
-gdown==6.4.0             # proj1/scripts/fetch_tfg_assets.py (TFG's EDMsecond)
+gdown==6.4.0             # bdg/scripts/fetch_tfg_assets.py (TFG's EDMsecond)
 
 # ---- Modality 2 (DeepFlyBrain enhancers) --------------------------------
-h5py                     # proj1/m2/deepflybrain.py reads the HDF5 source data.
+h5py                     # bdg/dna/deepflybrain.py reads the HDF5 source data.
                          # DELIBERATELY UNPINNED: it is not installed on the
                          # machine that wrote this file, so no version is
                          # asserted rather than a wrong one guessed.
 
 # ---- optional: reference implementation, not on any results path --------
-# proj1/src/schnet_ref.py is a SchNet reference kept for comparison only.
+# bdg/src/schnet_ref.py is a SchNet reference kept for comparison only.
 # Nothing in the paper depends on it; skip these two if they are awkward.
 # ase==3.29.0
 # torch_geometric==2.8.0.post1
-
-# ---- optional: paper tooling only ---------------------------------------
-# Needed only to rebuild the revision-notes PDF, never to produce a result.
-# pypdf moved up: it is required, not optional.
-# reportlab

@@ -2,7 +2,7 @@
 
 **Pre-registration. Written 26 September 2026, before any M2 guidance cell has
 been run.** It supersedes the scoping note
-[MODALITY2_V3_PLAN.md](MODALITY2_V3_PLAN.md), which asked *what it would take*;
+MODALITY2_V3_PLAN.md, which asked *what it would take*;
 this says *what will be run*.
 
 It is deliberately the **same protocol** as
@@ -223,7 +223,7 @@ to ask.
 
 ### 2.3 Two limitations that follow from matching v3 — **reported, not engineered away** **[RECORDED]**
 
-The assignment's §4.7 asks for at least two meaningful limitations. These are
+Two limitations follow from matching v3. These are
 M2's, and both are consequences of running v3's protocol rather than a tuned
 variant of it. Engineering either away would cost the exact comparability the
 transfer claim depends on, so both are measured and reported instead.
@@ -231,7 +231,7 @@ transfer claim depends on, so both are measured and reported instead.
 **(a) At NFE 100 the guided quantity and the scored quantity differ by 5.5 %.**
 BDG servos `gc_soft`; the table scores `gc_hard`. On real sequences the two
 agree exactly; on generated ones they diverge until the sampler converges
-(`blade_bundle/nfe_sweep.log`):
+(`bundle/nfe_sweep.log`):
 
 | NFE | `gc_hard` sd | `gc_soft` sd | gap |
 |---|---|---|---|
@@ -310,7 +310,7 @@ which is the one thing the transfer claim cannot afford.
 **reported as a diagnostic**, because whether w = 1 is a strong or a weak
 setting on DNA is itself part of "what had to be adapted for the new modality".
 
-**The force confound, measured before the run (`docs/results/M2_SHARE.md`).**
+**The force confound, measured before the run (`results/reports/M2_SHARE.md`).**
 v3 §2.2 warns that equal `w` is not equal push and measures the applied
 correction share to say by how much. On M2 that spread is far wider than on M1,
 and it runs in BDG's favour:
@@ -356,7 +356,7 @@ In v3's window, `plug`, `tmpd` and `lgd_mc` return **the same numbers** on M2:
 max\|d\| ≤ 4.2e-6 across in-band, GC mean, GC sd and k-mer JS, over all three
 seeds and both strengths. This is not an implementation fault and not a tuning
 artefact. It follows from the **measured** `v_f(t)` table
-(`proj1/m2/vf_table.json`, held-out split):
+(`bdg/dna/vf_table.json`, held-out split):
 
 | t | v_f (gc) | v_f / s² |
 |---|---|---|
@@ -410,7 +410,7 @@ no verdict is computed.
 what makes them readable: the frozen base scores 3-mer JS 0.0007 against real
 test sequences, 24× better than uniform-random and 19× better than a
 composition-matched control, with decode confidence 0.958 at NFE 100 and 0.988
-at NFE 1000 (`blade_bundle/check_quality.log`, `REPORT.txt`). A guided arm's
+at NFE 1000 (`bundle/check_quality.log`, `REPORT.txt`). A guided arm's
 `kmer_js` is read against that, not against zero.
 
 ---
@@ -515,23 +515,23 @@ inform the write-up, not the settings.
 
 ```bash
 # the sweep. gc first; cpg is replication and runs only if time allows (§1.1)
-python proj1/m2/run_sweep.py --stage m2    --props gc --n 2000 --device cuda
-python proj1/m2/run_sweep.py --stage m2abl --props gc --n 2000 --device cuda
+python bdg/dna/run_sweep.py --stage m2    --props gc --n 2000 --device cuda
+python bdg/dna/run_sweep.py --stage m2abl --props gc --n 2000 --device cuda
 
 # split across GPUs by seed -- cells are independent and skipped if present
-python proj1/m2/run_sweep.py --stage m2 --props gc --seeds 20260921 --device cuda
+python bdg/dna/run_sweep.py --stage m2 --props gc --seeds 20260921 --device cuda
 
 # check cells as they land; exits 1 on any failure
-python proj1/m2/m2_sanity.py --stage m2 --n 2000
+python bdg/dna/m2_sanity.py --stage m2 --n 2000
 
 # the tables
-python proj1/m2/m2_table.py --stage m2    --n 2000
-python proj1/m2/m2_table.py --stage m2abl --n 2000 --w 1
-python proj1/m2/m2_table.py --stage m2abl --n 2000 --w 4
+python bdg/dna/m2_table.py --stage m2    --n 2000
+python bdg/dna/m2_table.py --stage m2abl --n 2000 --w 1
+python bdg/dna/m2_table.py --stage m2abl --n 2000 --w 4
 
 # diagnostics for the write-up (§2.1 window, §3 strength) -- not parameters
-python proj1/m2/measure_window.py --props gc --device cuda
-python proj1/m2/measure_strength.py --props gc --device cuda
+python bdg/dna/measure_window.py --props gc --device cuda
+python bdg/dna/measure_strength.py --props gc --device cuda
 ```
 
 Cells land in `results/m2/<stage>/n<N>/seed<S>/`, named
@@ -539,7 +539,7 @@ Cells land in `results/m2/<stage>/n<N>/seed<S>/`, named
 
 ### 7.1 Code prerequisites — **all six done, 26 Sep**, listed with what each prevents
 
-Each was found by the audit in [MODALITY2_V3_PLAN.md](MODALITY2_V3_PLAN.md)
+Each was found by the audit in MODALITY2_V3_PLAN.md
 §2.2 and each would corrupt a result silently rather than loudly.
 
 1. **The cell name must carry the configuration.** It is currently
@@ -565,7 +565,7 @@ Each was found by the audit in [MODALITY2_V3_PLAN.md](MODALITY2_V3_PLAN.md)
 
 ### 7.2 Gates
 
-`proj1/m2/test_m2_protocol.py` mirrors `proj1/tests/test_v3.py`: **38
+`bdg/dna/test_m2_protocol.py` mirrors `bdg/tests/test_v3.py`: **38
 closed-form checks, no GPU**, run after any edit to this protocol, the driver,
 the cell runner or the table — it is what keeps those four in step.
 

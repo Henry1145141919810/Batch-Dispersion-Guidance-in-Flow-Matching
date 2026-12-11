@@ -54,7 +54,7 @@
  "prov": {
   "gen": "our flow-matching EGNN (this project), EMA",
   "gen_md5": "b959cde6d47d501b8c8a0ddc540e6021",
-  "gen_args": "C:\\Users\\mooooonesy\\Downloads\\pennstuff\\cis 6270\\Project 1\\proj1\\checkpoints\\fm.pt",
+  "gen_args": "bdg\\checkpoints\\fm.pt",
   "epoch": null,
   "path": "linear flow path, independent Gaussian noise",
   "fm_md5": "b959cde6d47d501b8c8a0ddc540e6021",

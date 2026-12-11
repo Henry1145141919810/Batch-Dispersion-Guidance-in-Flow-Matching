@@ -1,8 +1,8 @@
 #!/bin/bash
 # Full benchmark sweep. Sequential so the GPU is never shared.
-cd "/c/Users/mooooonesy/Downloads/pennstuff/cis 6270/Project 1"
+cd "$(dirname "$0")/../.."
 PY=.venv/Scripts/python.exe
-B=proj1/scripts/benchmark_base.py
+B=bdg/scripts/benchmark_base.py
 CK=betty_pull/fm.pt
 O=results/bench
 run() { $PY -u $B "$@" 2>&1 | grep -v Warning; }

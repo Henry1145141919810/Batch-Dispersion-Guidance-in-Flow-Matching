@@ -57,7 +57,7 @@
  "prov": {
   "gen": "our VP diffusion EGNN (this project), EMA",
   "gen_md5": "8a3390a693ed39ebad154b0640145acc",
-  "gen_args": "/vast/projects/ajw/wharton/hyhuang/cgm/weights/diff_ema.pt",
+  "gen_args": "weights/diff_ema.pt",
   "epoch": 1475,
   "family": "vp_diffusion",
   "split": "train_a",
@@ -74,12 +74,12 @@
    1.0
   ]
  },
- "guide": "ours proj1/checkpoints/f_A_mu.pt (arch egnn)",
- "oracle": "ours proj1/checkpoints/f_B_mu.pt (arch egnn)",
+ "guide": "ours bdg/checkpoints/f_A_mu.pt (arch egnn)",
+ "oracle": "ours bdg/checkpoints/f_B_mu.pt (arch egnn)",
  "calibration": {
   "pair": "ours",
-  "guide": "ours proj1/checkpoints/f_A_mu.pt (arch egnn)",
-  "oracle": "ours proj1/checkpoints/f_B_mu.pt (arch egnn)",
+  "guide": "ours bdg/checkpoints/f_A_mu.pt (arch egnn)",
+  "oracle": "ours bdg/checkpoints/f_B_mu.pt (arch egnn)",
   "fitted_slope_guide": 0.9948113735240499,
   "fitted_intercept_guide": 0.015100692562143513,
   "fitted_slope_oracle": 0.98998446137317,

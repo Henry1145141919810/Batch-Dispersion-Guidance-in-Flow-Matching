@@ -1,11 +1,11 @@
 # Full run v3: one strength, one target, four base models
 
-**26 September 2026. Pre-registration. Nothing here has been run.** Henry's
+**26 September 2026. Pre-registration. Nothing here has been run.** The
 decisions of 26 Sep are folded in verbatim; where this document and an older
 protocol disagree, v3 governs the v3 tree and nothing else.
 
 **v3 REPLACES v2 AS THE HEADLINE.** v2's cells are not deleted and not hidden —
-they were pre-registered and they ran, and [their write-up](../results/FULL_RUN_V2_RESULTS.md)
+they were pre-registered and they ran, and their write-up
 stays where it is. The base-model-comparison (`basecmp`) chain queued on 25 Sep
 was cancelled on 26 Sep: its protocol differs from v3 on target, strength and
 arm set, so its cells could not be pooled with v3's anyway.
@@ -49,7 +49,7 @@ because both get called "tau" in conversation; everywhere in this document
 
 ### 1.2 Which base model is scored with which property pair
 
-Declared once, in `transfer_sweep.V3_BACKENDS`. Henry, 26 Sep.
+Declared once, in `transfer_sweep.V3_BACKENDS`. 26 Sep.
 
 | backend | generator | f_A / f_B | arms |
 |---|---|---|---|
@@ -59,8 +59,8 @@ Declared once, in `transfer_sweep.V3_BACKENDS`. Henry, 26 Sep.
 
 **Modality 2 is not in this table.** Its state is a `[B, L, 4]` simplex rather
 than coords + feats + mask over an EGNN, its properties are analytic rather
-than learned networks, and it runs through `proj1/m2/`. What bridging it would
-take is written down in [MODALITY2_V3_PLAN.md](MODALITY2_V3_PLAN.md); until
+than learned networks, and it runs through `bdg/dna/`. What bridging it would
+take is written down in MODALITY2_V3_PLAN.md; until
 that is done it is a separate run and its numbers do not belong in a v3 table.
 
 > ### ⚠️ The pair sets the band, so in-band does not cross backends
@@ -68,7 +68,7 @@ that is done it is a separate run and its numbers do not belong in a v3 table.
 > δ = k × MAE(f_B). The pair therefore sets the **width of the acceptance
 > band**, and the two oracles do not have the same accuracy. **Measured** on
 > the same 3000 calibration molecules, through the same code path both pairs
-> use ([V3_PAIR_DELTA.md](../results/V3_PAIR_DELTA.md)):
+> use (V3_PAIR_DELTA.md):
 >
 > | property | δ ours | δ TFG | ours / TFG | |
 > |---|---|---|---|---|
@@ -116,7 +116,7 @@ ours** — `edm` is TFG's released EDMsecond, borrowed and frozen.
 |---|---|---|---|
 | `vp` | **QM9 diffusion, OURS** — `diff.pt` (the selected checkpoint) | **ours** — `weights/f_{A,B}_<p>.pt` | **`unguided`, `plug` only** |
 
-**Two arms only (Henry, 28 Sep).** `vp` mirrors `edm` exactly, which is what
+**Two arms only (28 Sep).** `vp` mirrors `edm` exactly, which is what
 makes `vp`-vs-EDMsecond a legal head-to-head. The 7-arm set answers a
 different question — *does guidance work on VP?* — at 3.4× the cost
 (63 cells / ≈5 GPU-h against 18 / ≈1.5), and it still could not be compared
@@ -126,7 +126,7 @@ to `edm`, which has no BDG arm. **`vp` sits out the ablation**, as `edm` does.
 3,753,229 parameters, 1500 epochs, batch 256, EMA 0.9999, the `train_a`
 split and seed 20260918. `fm`-vs-`vp` therefore isolates the generator
 **family** and nothing else — the matched cell `tab:fmvd` had never had until
-28 Sep, and the one `main.tex:175` confessed was missing. `edm` cannot stand in
+28 Sep. `edm` cannot stand in
 for it at any n: it differs in data, architecture and budget at once.
 
 **The band.** `vp` scores with **our** pair, so it joins `fm` and `edm` on
@@ -153,13 +153,13 @@ listing a backend whose checkpoint is absent would stop `fm`, `equifm` and
 state**: `vp` runs as its own 9-task array via `submit_vp_bench.sh`, and the
 chain's headline array stays at 27 tasks (0-26).
 
-**Status, 28 September: DONE.** Trained by Bobo to epoch 1500, selected epoch
+**Status, 28 September: DONE.** Trained to epoch 1500, selected epoch
 1475, published as `weights/diff_ema.pt` (md5 `8a3390a6`). 18 cells, 0.81 GPU-h
 on a B200 MIG 2g.45gb, 0 non-finite, `v3_sanity` clean. **`fm` beats `vp`** on
 molecule stability (0.3970 vs 0.2883), validity (0.7562 vs 0.6617) and atom
 stability (0.9356 vs 0.9070), every gap 7-13x the seed sd -- the evidence the
 base-model choice previously lacked. Results:
-[V3_RESULTS_vp.md](../results/V3_RESULTS_vp.md).
+V3_RESULTS_vp.md.
 
 ⚠️ One earlier attempt produced a **full set of 18 wrong cells**: the resolver
 picked up the epoch-75 remains of the crashed job 8590174 (md5 `93ab4f72`),
@@ -173,7 +173,7 @@ pins the checkpoint md5. A field check is not an identity check.
 ### 2.1 No chemistry floor, so no arm is excluded — and no in-band ranking
 
 v2 gated on molecule stability ≥ 0.9 × unguided. v3 removes the gate
-(Henry, 26 Sep). Nothing is disqualified; chemistry is **reported** instead.
+(26 Sep). Nothing is disqualified; chemistry is **reported** instead.
 
 That has a consequence which must travel with every v3 number. `w = 1` is far
 above some arms' best strength: under v2, `tfg` froze at **0.01–0.05**, so
@@ -223,7 +223,7 @@ against unguided. No verdict is computed; that is deliberate.
 
 Equal `w` is not equal push. The project measured the applied correction share —
 `mean |C(G)| / |V|` over guided steps, after the score-to-velocity factor and the
-clip — at w = 1 on mu ([FULL_RUN_RESULTS.md §7](../results/FULL_RUN_RESULTS.md)):
+clip — at w = 1 on mu (FULL_RUN_RESULTS.md §7):
 
 | arm | plug | tmpd | lgd_mc | btvg (dropped in v3) |
 |---|---|---|---|---|
@@ -277,10 +277,10 @@ the sampler is handed, so the batch size *is* the controller's sample size.
 `guidance.py` states the requirement — "The sweep must use one batch per cell."
 
 **v3 does not meet it at any n worth running.** Measured with
-[`batch_memprobe.py`](../../proj1/scripts/batch_memprobe.py) over batches
+[`batch_memprobe.py`](../../bdg/scripts/batch_memprobe.py) over batches
 32/64/128, peak allocation is linear in the batch and flat in the step count,
 and both backends reproduced exactly
-([V3_BATCH_MEMORY.md](../results/V3_BATCH_MEMORY.md)):
+(V3_BATCH_MEMORY.md):
 
 | backend | GiB reserved / molecule | one batch of 1000 | of 2000 | of 5000 |
 |---|---|---|---|---|
@@ -307,7 +307,7 @@ Two settings are recorded so they are not re-proposed. The default batch 128
 leaves a **ragged last controller** whenever 128 does not divide n — at n =
 5000 that was 40 controllers with the last over **8 molecules**, a 53 %
 standard error, pooled in as an equal. And `--batch = n` would OOM every task
-on its first cell. `proj1/tests/test_v3.py` ties the slurm's batch to the
+on its first cell. `bdg/tests/test_v3.py` ties the slurm's batch to the
 probe's recorded recommendation, so changing one without re-measuring fails a
 gate.
 
@@ -426,7 +426,7 @@ BDG's **identity gate**.
 prove the guidance field at η = 0 is **bit-identical** to `plug` — max err
 0.00e+00, on a real `x_t` on CUDA, not just on synthetic tensors. A **cell-level**
 identity is *not* asserted, because it would be testing the GPU rather than the
-method ([V3_REPRO_ENVELOPE.md](../results/V3_REPRO_ENVELOPE.md)):
+method (V3_REPRO_ENVELOPE.md):
 
 > Run `plug` three times at one seed, changing nothing. **16 of 43 numeric
 > fields move** — and the ones that do are all *continuous*: `f_A_mean`,
@@ -488,9 +488,9 @@ wrong by two orders of magnitude.** It read `V_b ≈ y_std²` off `test_bdg.py`'
 part B — which evaluates the field on one *synthetic* `x_t` — and concluded
 `w_eff = 1 + η(1/τ_mult² − 1)` = 13.00 / 4.11 / 1.00 / −1.22. During actual
 sampling `V_b/τ²` run-means in the **tens to hundreds**, not ~1. Measured by
-[`bdg_ladder_probe.py`](../../proj1/scripts/bdg_ladder_probe.py) at this run's
+[`bdg_ladder_probe.py`](../../bdg/scripts/bdg_ladder_probe.py) at this run's
 own configuration — 100 steps, guidance on for t ≥ 0.5, one controller
-([BDG_LADDER_MEASURED.md](../results/BDG_LADDER_MEASURED.md)):
+(BDG_LADDER_MEASURED.md):
 
 | arm | V_b/τ² | `w_eff` mean | `w_eff` RMS | frac steps `w_eff` < 0 | closed form said | clipped steps |
 |---|---|---|---|---|---|---|
@@ -535,7 +535,7 @@ Five things follow, and they govern how the ablation may be read:
 
 **On the equilibrium.** `V* = τ²(1 − 1/η)` is where `w_eff` = 0, verified
 analytically to 5 decimals for η ∈ {1.5, 2, 4, 8}. **It is the law's asymptote and
-the loop does not reach it inside the window** — [BDG_REVIEW.md](../methods/BDG_REVIEW.md)
+the loop does not reach it inside the window** — BDG_REVIEW.md
 measured run-mean `V_b/τ²` of 1.27–1.54 at τ_mult 0.5 against a setpoint of 0.75,
 with `w_eff` at 0 ± 0.19 near the setpoint and changing sign up to 34 times in 50
 steps. **The paper must never say the controller "holds its setpoint", and this
@@ -558,10 +558,10 @@ deviation weight helped", because at q50 those are the same dial (§6).
 table in this document — it is generated:
 
 ```
-python proj1/scripts/v3_power.py --md-out docs/results/V3_POWER.md
+python bdg/scripts/v3_power.py --md-out results/reports/V3_POWER.md
 ```
 
-[V3_POWER.md](../results/V3_POWER.md) prints, for a range of n, the standard
+V3_POWER.md prints, for a range of n, the standard
 error on `in_band`, the minimum difference the run could resolve, and the
 GPU-hours for each stage. **Choose n from the minimum-detectable-difference
 column, not from the GPU-hour column** — §6.1 says why.
@@ -601,7 +601,7 @@ commits.
 **GPU, not CPU.** Measured on one identical cell (mu, plug, n = 128, batch 128,
 100 steps) on the laptop: **0.1 min on a GPU against 2.6 min on CPU**, a 26× gap.
 A v3 guided cell is 1400 batched passes — 4 batches × a **recorded** 350 — each
-carrying 500 molecules. The BDG author's CPU choice was right for their cells
+carrying 500 molecules. The original BDG port's CPU choice was right for their cells
 (n = 512 in one batch, 350 passes, tensors too small to use a GPU, parallelism
 from running many cheap cells at once) and does not transfer here.
 
@@ -629,19 +629,19 @@ there was at n = 5000.
 
 ### 6.1 Choosing n is choosing the run's power — read this before picking
 
-**v3 pre-registers no n** (Henry, 26 Sep). That makes n the operator's
+**v3 pre-registers no n** (26 Sep). That makes n the operator's
 decision and this section the thing to make it against. It is written *before*
 the run so that a null is read as "this run could not resolve it" where that
 is true, and not as "the method does nothing".
 
-The numbers live in [V3_POWER.md](../results/V3_POWER.md), regenerated by
-`proj1/scripts/v3_power.py`. The reasoning behind them:
+The numbers live in V3_POWER.md, regenerated by
+`bdg/scripts/v3_power.py`. The reasoning behind them:
 
 - `in_band_fraction` is a **proportion over n samples**, so its standard error
   is the binomial √(p(1−p)/n). §4 pre-registers "significance is the binomial
   standard error alone" — no run-to-run correction — because the counting
   metrics were measured **bit-stable** over three identical runs
-  ([V3_REPRO_ENVELOPE.md](../results/V3_REPRO_ENVELOPE.md)).
+  (V3_REPRO_ENVELOPE.md).
 - Three seeds pool to **3n** per (arm, property). That is the number every
   published figure rests on.
 - A **contrast** between two arms is what carries a claim, and it is reported
@@ -664,7 +664,7 @@ under w = 1:
 | 5000 | 0.23 pp | 0.99 pp |
 | 10000 | 0.17 pp | 0.70 pp |
 
-**What to weigh it against.** [BDG_REVIEW.md](../methods/BDG_REVIEW.md) found
+**What to weigh it against.** BDG_REVIEW.md found
 **no** floor-clearing BDG cell beating `plug` over 72 paired tests, and §6.2
 pre-registers a null as the likely outcome. A null is evidence against BDG
 only if the run could have seen the effect. A BDG-vs-plug difference of about
@@ -726,7 +726,7 @@ holds.
   knob: `w` scales the mean and deviation terms together, `w_eff` reweights the
   deviation term alone —
   `correction ∝ w·[(y − c − F̄) − w_eff·(F_i − F̄)]`, read off
-  [`sampling.py:595-597`](../../proj1/src/sampling.py#L595-L597). So the
+  [`sampling.py:595-597`](../../bdg/src/sampling.py#L595-L597). So the
   separation is available **in the ablation, not here**, and it carries its own
   hazard: the clip is applied *after* `w`, so a w = 4 row may be clip-limited
   rather than controller-limited. See
@@ -759,42 +759,42 @@ holds.
 - **That BDG works.** The 25 Sep review found that on the 64 existing port
   cells, no floor-clearing BDG cell beat `plug` at either target, over 72 paired
   tests. v3 is a fair, larger test at the target where BDG's premise holds, and
-  its most likely outcome is another null. That is a legitimate result the rubric
+  its most likely outcome is another null. That is a legitimate result the decision rule
   rewards investigating — but it should be pre-registered as the expectation, not
   discovered as a disappointment. Read
-  [BDG_REVIEW.md](../methods/BDG_REVIEW.md) before writing any BDG claim.
+  BDG_REVIEW.md before writing any BDG claim.
 
 ---
 
 ## 7. Running it
 
 ```
-V3_N=<n> bash proj1/cluster/submit_v3.sh            # headline (the default)
-V3_N=<n> bash proj1/cluster/submit_v3.sh ablation   # the grid, afterwards
+V3_N=<n> bash bdg/cluster/submit_v3.sh            # headline (the default)
+V3_N=<n> bash bdg/cluster/submit_v3.sh ablation   # the grid, afterwards
 ```
 
 **`V3_N` is required** — v3 fixes no cell size, and every entry point refuses
 without it rather than falling back to a default nobody chose. Pick it against
-[V3_POWER.md](../results/V3_POWER.md) (§6.1), and make it divisible by 500.
+V3_POWER.md (§6.1), and make it divisible by 500.
 
-From a checkout that is not Henry's Betty tree, set `CGM_PROJ` (and `CGM_VENV`
+From a checkout that is not the original cluster checkout, set `CGM_PROJ` (and `CGM_VENV`
 if the virtualenv is elsewhere); `submit_v3.sh` forwards both.
 
 | what | where |
 |---|---|
 | the two stages | `transfer_sweep.py --stage v3` / `--stage v3abl` |
 | which backend gets which pair and arms | `transfer_sweep.V3_BACKENDS` |
-| gates (83, closed-form) | `proj1/tests/test_v3.py` |
-| the power table | `proj1/scripts/v3_power.py` → [V3_POWER.md](../results/V3_POWER.md) |
-| the batch measurement | `proj1/scripts/batch_memprobe.py` → [V3_BATCH_MEMORY.md](../results/V3_BATCH_MEMORY.md) |
-| the generator check | `proj1/scripts/verify_generator.py` |
-| the job / the chain | `proj1/cluster/v3_run.slurm` / `submit_v3.sh` |
+| gates (83, closed-form) | `bdg/tests/test_v3.py` |
+| the power table | `bdg/scripts/v3_power.py` → V3_POWER.md |
+| the batch measurement | `bdg/scripts/batch_memprobe.py` → V3_BATCH_MEMORY.md |
+| the generator check | `bdg/scripts/verify_generator.py` |
+| the job / the chain | `bdg/cluster/v3_run.slurm` / `submit_v3.sh` |
 | cells | `results/v3/<backend>/<stage>/n<N>/seed<S>/tr__*.json` |
-| the tables | `v3_table.py --stage v3\|v3abl --n <n>` → `docs/results/V3_RESULTS*.md` |
-| Modality 2 | **not this protocol** — [MODALITY2_V3_PLAN.md](MODALITY2_V3_PLAN.md) |
+| the tables | `v3_table.py --stage v3\|v3abl --n <n>` → `results/reports/V3_RESULTS*.md` |
+| Modality 2 | **not this protocol** — MODALITY2_V3_PLAN.md |
 
 **The generator is pinned by MODEL, not by file.** `weights/fm_ema.pt` (in
-every clone) and `proj1/checkpoints/fm_last.pt` (Betty only) carry the same EMA
+every clone) and `bdg/checkpoints/fm_last.pt` (Betty only) carry the same EMA
 tensors; `verify_generator.py` accepts either and rejects anything else.
 
 Nothing above touches `results/sweep`, `results/full`, `results/basecmp` or the

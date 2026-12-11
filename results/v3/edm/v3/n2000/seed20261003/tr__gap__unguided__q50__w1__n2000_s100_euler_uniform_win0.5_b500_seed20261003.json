@@ -56,7 +56,7 @@
  "backend": "TFG/EDMsecond",
  "prov": {
   "edm_md5": "6abbd010d766a3e44c06448e0aa94bd3",
-  "edm_args": "/scratch2/boboli/projects/cis6270-project1-group2/weights/EDMsecond/args.pickle",
+  "edm_args": "weights/EDMsecond/args.pickle",
   "gen_md5": "6abbd010d766a3e44c06448e0aa94bd3",
   "noise_schedule": "polynomial_2",
   "diffusion_steps": 1000,
