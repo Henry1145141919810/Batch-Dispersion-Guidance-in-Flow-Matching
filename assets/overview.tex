@@ -1,0 +1,194 @@
+% README overview figure: the BDG pipeline and what the controller does to a batch.
+% Build (from assets/), then render each PDF to PNG at 2400 px width:
+%   pdflatex overview.tex                                       -> overview.pdf
+%   pdflatex -jobname=overview_dark "\def\DARK{}\input{overview}"   -> overview_dark.pdf
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,shadows}
+
+\newif\ifdark \darkfalse
+\ifdefined\DARK \darktrue\fi
+
+% ---------------------------------------------------------------- colours
+\ifdark
+  \definecolor{cBg}{HTML}{0D1117}
+  \definecolor{cText}{HTML}{E6EDF3}
+  \definecolor{cMuted}{HTML}{9BA4AE}
+  \definecolor{cLine}{HTML}{8B949E}
+  \definecolor{cFrozen}{HTML}{6EA4F4}
+  \definecolor{cFrozenFill}{HTML}{18263A}
+  \definecolor{cAccent}{HTML}{FF8F52}
+  \definecolor{cAccentFill}{HTML}{3A2418}
+  \definecolor{cBand}{HTML}{46C35A}
+  \definecolor{cBandFill}{HTML}{142A1B}
+  \definecolor{cDot}{HTML}{D0D7DE}
+  \definecolor{cPanel}{HTML}{161B22}
+  \definecolor{cPanelEdge}{HTML}{30363D}
+  \def\wedgeop{0.35}
+\else
+  \definecolor{cBg}{HTML}{FFFFFF}
+  \definecolor{cText}{HTML}{1F2328}
+  \definecolor{cMuted}{HTML}{59636E}
+  \definecolor{cLine}{HTML}{6E7781}
+  \definecolor{cFrozen}{HTML}{3A6FB0}
+  \definecolor{cFrozenFill}{HTML}{EBF1F9}
+  \definecolor{cAccent}{HTML}{E0590F}
+  \definecolor{cAccentFill}{HTML}{FDF0E7}
+  \definecolor{cBand}{HTML}{2DA44E}
+  \definecolor{cBandFill}{HTML}{DDF2E3}
+  \definecolor{cDot}{HTML}{34404C}
+  \definecolor{cPanel}{HTML}{F6F8FA}
+  \definecolor{cPanelEdge}{HTML}{D8DEE4}
+  \def\wedgeop{0.6}
+\fi
+
+% ---------------------------------------------------------------- geometry
+\def\PW{5.7}    % panel width
+\def\PH{4.15}   % panel height
+\def\PG{0.45}   % gap between panels
+\def\xc{2.85}   % target y, panel-local x
+\def\dl{0.95}   % band half-width delta
+\def\ay{0.80}   % axis height
+\def\tauw{0.80} % setpoint half-width tau
+
+% snowflake = frozen network
+\newcommand{\frozenmark}[1]{%
+  \begin{scope}[shift={(#1)},cFrozen,line width=0.55pt,line cap=round]
+    \foreach \a in {90,150,210} {\draw (\a:0.13) -- (\a+180:0.13);}
+  \end{scope}}
+
+% common axis + band for one mechanism panel
+\newcommand{\axisband}{%
+  \fill[cPanel,rounded corners=7pt,draw=cPanelEdge,line width=0.5pt] (0,0) rectangle (\PW,\PH);
+  \fill[cBandFill] (\xc-\dl,\ay) rectangle (\xc+\dl,2.66);
+  \draw[cBand,line width=0.5pt] (\xc-\dl,\ay) -- (\xc-\dl,2.66)
+                                (\xc+\dl,\ay) -- (\xc+\dl,2.66);
+  \draw[cBand,line width=1.0pt,dash pattern=on 2.2pt off 1.6pt] (\xc,\ay) -- (\xc,2.66);
+  \draw[-{Stealth[length=2mm,width=1.6mm]},cLine,line width=0.7pt]
+       (0.30,\ay) -- (\PW-0.38,\ay) node[right=-1pt,text=cMuted,font=\footnotesize] {$F$};
+  \foreach \x/\l in {-1/$y-\delta$,0/$y$,1/$y+\delta$}{
+    \draw[cLine,line width=0.6pt] (\xc+\x*\dl,\ay) -- ++(0,-0.08);
+    \node[anchor=north,text=cMuted,font=\small,inner sep=1.5pt,text height=1.6ex,text depth=0.5ex]
+         at (\xc+\x*\dl,\ay-0.08) {\l};}
+}
+% one sample: start offset, tip offset (from y), level 0..6, arrow colour
+\newcommand{\sample}[4]{%
+  \pgfmathsetmacro{\yy}{1.04+0.235*#3}
+  \ifdim #1pt=#2pt\else
+    \draw[-{Stealth[length=1.8mm,width=1.5mm]},#4,line width=0.95pt,shorten <=1.1mm]
+         (\xc+#1,\yy) -- (\xc+#2,\yy);
+  \fi
+  \fill[cDot] (\xc+#1,\yy) circle (0.078);
+}
+% setpoint bracket F-bar +- tau
+\newcommand{\taubracket}{%
+  \draw[cAccent,line width=0.7pt] (\xc-\tauw,2.86) -- (\xc+\tauw,2.86)
+       (\xc-\tauw,2.79) -- (\xc-\tauw,2.93) (\xc+\tauw,2.79) -- (\xc+\tauw,2.93);
+  \node[anchor=west,text=cAccent,font=\footnotesize,inner sep=1pt] at (\xc+\tauw+0.06,2.86) {$\bar F\pm\tau$};
+}
+\newcommand{\paneltitle}[2]{%
+  \node[anchor=base west,inner sep=0pt,font=\small\bfseries] at (0.28,\PH-0.52) {#1};
+  \node[anchor=base west,inner sep=0pt,font=\small,text=cMuted] at (0.28,\PH-1.00) {#2};
+}
+
+\begin{document}
+\ifdark\pagecolor{cBg}\fi
+\color{cText}
+\begin{tikzpicture}[
+  font=\small, line cap=round, line join=round,
+  box/.style={rounded corners=5pt,align=center,minimum height=13mm,inner xsep=6pt,
+              inner ysep=4pt,line width=0.8pt,text=cText},
+  frozen/.style={box,draw=cFrozen,fill=cFrozenFill},
+  state/.style={box,draw=cLine,fill=cBg},
+  ctrl/.style={box,draw=cAccent,fill=cAccentFill,line width=1.6pt,rounded corners=7pt,
+               minimum height=17mm,inner xsep=9pt},
+  flow/.style={-{Stealth[length=2.4mm,width=1.9mm]},line width=0.95pt,draw=cLine},
+  hot/.style={flow,draw=cAccent,line width=1.2pt},
+  lab/.style={font=\footnotesize,text=cMuted,inner sep=2pt},
+]
+
+% ============================ pipeline =====================================
+\node[frozen] (gen) at (1.15,0)
+  {Frozen flow\\model $v_\theta$};
+\node[state,anchor=west] (xh) at ($(gen.east)+(0.62,0)$)
+  {Endpoint\\$\hat x_1$};
+\node[frozen,anchor=west] (fa) at ($(xh.east)+(0.62,0)$)
+  {Frozen\\guide $f_A$};
+\node[ctrl,anchor=west] (bdg) at ($(fa.east)+(0.95,0)$)
+  {{\bfseries\color{cAccent}BDG controller}\\[3pt]
+   $n_i=(y-\bar F)-w_{\mathrm{eff}}\,(F_i-\bar F)$\\[3pt]
+   {\footnotesize\color{cMuted}$w_{\mathrm{eff}}=1+\eta\,e,\quad e=(V_b-\tau^2)/\tau^2$}};
+\node[state,anchor=west] (step) at ($(bdg.east)+(0.95,0)$)
+  {Guided step\\[1pt]{\footnotesize\color{cMuted}$\propto n_i\,\nabla F_i$}};
+\node[frozen,anchor=west,dashed] (fb) at ($(step.east)+(1.17,0)$)
+  {Held-out\\evaluator $f_B$};
+\node[lab,anchor=north,align=center] at ([yshift=-2pt]fb.south) {trained on\\disjoint data};
+
+\draw[flow] (gen) -- (xh);
+\draw[flow] (xh) -- (fa);
+\draw[hot]  (fa) -- node[lab,above] {$F_i$} (bdg);
+\draw[hot]  (bdg) -- node[lab,above] {$n_i$} (step);
+\draw[flow] (step) -- node[lab,above] {$t{=}1$} (fb);
+\draw[flow,draw=cLine!70] (step.north) -- ++(0,0.55) -| node[lab,pos=0.25,above] {next $t$} (gen.north);
+
+% ============================ mechanism panels ==============================
+% panel width is computed from the pipeline's span, so both rows end flush
+\path let \p1=(gen.west), \p2=(fb.east) in
+  \pgfextra{\pgfmathsetmacro{\tmpw}{((\x2-\x1)/28.4527559-2*\PG)/3}\xdef\PW{\tmpw}%
+             \pgfmathsetmacro{\tmpc}{\tmpw/2}\xdef\xc{\tmpc}};
+\coordinate (P1) at ($(gen.west |- 0,-2.55)+(0,-\PH)$);
+\coordinate (P2) at ($(P1)+(\PW+\PG,0)$);
+\coordinate (P3) at ($(P2)+(\PW+\PG,0)$);
+
+% zoom wedge from the controller to the two BDG panels
+\coordinate (wl) at ($(P2)+(0.25,\PH)$);
+\coordinate (wr) at ($(P3)+(\PW-0.25,\PH)$);
+\begin{scope}[on background layer]
+  \fill[cAccentFill,opacity=\wedgeop]
+     ([xshift=4pt]bdg.south west) -- (wl) -- (wr) -- ([xshift=-4pt]bdg.south east) -- cycle;
+  \draw[cAccent!60!cBg,line width=0.5pt,dash pattern=on 2pt off 2pt]
+     ([xshift=4pt]bdg.south west) -- (wl)  ([xshift=-4pt]bdg.south east) -- (wr);
+\end{scope}
+\node[lab,text=cAccent,anchor=north] at ([yshift=-3pt]bdg.south)
+  {plug-in's neural cost\,\textperiodcentered\,no retraining};
+
+% state spaces the same rule runs on
+\node[lab,anchor=north west,inner sep=0pt] (ss) at ([yshift=-0.40cm]gen.south west)
+  {Same rule on two state spaces:};
+\tikzset{chip/.style={box,draw=cPanelEdge,fill=cPanel,minimum height=0pt,inner ysep=3.5pt,
+      inner xsep=5pt,font=\footnotesize,rounded corners=4pt,line width=0.5pt}}
+\node[chip,anchor=north west] (c1) at ([yshift=-5pt]ss.south west)
+  {QM9 molecules\\{\color{cMuted}3D\,\textperiodcentered\,$\mu$, $\alpha$, gap}};
+\node[chip,anchor=west] (c2) at ([xshift=5pt]c1.east)
+  {DeepFlyBrain DNA\\{\color{cMuted}simplex\,\textperiodcentered\,GC, CpG}};
+
+\begin{scope}[shift={(P1)}]
+  \axisband
+  \paneltitle{Plug-in ($\eta=0$): one gain}{one $w$ pulls to $y$ and squeezes}
+  \foreach \s/\t/\k in {-2.2/-0.55/3,-1.8/-0.45/0,-1.45/-0.36/5,-1.1/-0.28/1,-0.75/-0.19/6,-0.4/-0.10/2,0.62/0.16/4}
+    {\sample{\s}{\t}{\k}{cLine}}
+\end{scope}
+
+\begin{scope}[shift={(P2)}]
+  \axisband
+  \paneltitle{{\color{cAccent}BDG}, $V_b>\tau^2$: contract}{$w_{\mathrm{eff}}>1$: pull in toward $\bar F$}
+  \taubracket
+  \foreach \s/\t/\k in {-2.15/-0.77/2,-1.5/-0.54/5,-0.85/-0.31/0,0.0/0.0/3,0.6/0.22/6,1.3/0.47/1,2.05/0.74/4}
+    {\sample{\s}{\t}{\k}{cAccent}}
+\end{scope}
+
+\begin{scope}[shift={(P3)}]
+  \axisband
+  \paneltitle{{\color{cAccent}BDG}, $w_{\mathrm{eff}}<0$: widen}{needs $\eta>1$ and $V_b<\tau^2(1-1/\eta)$}
+  \taubracket
+  \foreach \s/\t/\k in {-0.45/-0.78/4,-0.3/-0.64/1,-0.15/-0.5/6,0.0/0.0/3,0.15/0.5/0,0.3/0.64/5,0.45/0.78/2}
+    {\sample{\s}{\t}{\k}{cAccent}}
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
