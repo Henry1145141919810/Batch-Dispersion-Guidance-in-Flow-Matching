@@ -187,3 +187,6 @@ weights/deepflybrain/*.hdf5
 # belong in a graded repository, so `git add -A` must not pick it up.
 Claude outputs/
 SUBMISSION_CIS6270_Project1_Group2.zip
+
+# Generated historical submission snapshot (preserved in Git history)
+/SUBMISSION_CIS6270_Project1_Group2/

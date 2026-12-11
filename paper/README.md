@@ -1,13 +1,15 @@
-# The paper
+# BDG manuscript and reproducibility
 
-The live manuscript is the **submission draft** of 29 September 2026:
-[PDF](main.pdf), [editable source](main.tex). Bobo Li, Henry Huang.
-The title page carries no version stamp and the figures and manifests are named
-without a suffix, because this is the copy that is handed in.
-The PDF is 27 pages: main text, references, then the appendix (A.1 to A.9). The
-main text runs six pages including floats; the assignment allows five before the
-references, so `tools/pagecheck.py` exits 1 on this draft, and Table 5 is the
-float that pushes page 6.
+**Batch-Dispersion Guidance for Property-Band Generation** — Bobo Li and Henry Huang.
+
+[Manuscript PDF](main.pdf) · [LaTeX source](main.tex)
+
+The research draft describes the guidance rule, experiments on molecules and
+regulatory DNA, evaluation protocols, and limitations. The manuscript is not
+represented as an accepted peer-reviewed publication.
+
+For the dated September 29, 2026 course-submission draft and its historical
+format constraints, see the [original manuscript documentation](https://github.com/Henry1145141919810/Batch-Dispersion-Guidance-in-Flow-Matching/blob/3b27e9b8011abc676965570ca7deba1e0181078c/paper/README.md). The original submission and its version history remain in Git.
 
 This draft puts both DNA properties on t >= 0.3, preserves the original DNA
 window in the appendix tables, shows empirical property distributions with q50

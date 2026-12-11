@@ -1,11 +1,10 @@
-# Getting this repo running
+# Reproducing the BDG experiments
 
-**Written for:** Bobo, Idea and Haimo, on a machine that has never seen this
-project. Follow it top to bottom; every step says what it should print, so you
-can tell a success from a silent failure without knowing the codebase.
+This guide is intended for researchers reproducing the experiments from a fresh
+clone. Each step describes the expected output and validation checks.
 
-Total: about **35 minutes**, most of it one download and one CPU-bound parse.
-Nothing here needs a GPU.
+Initial dataset preparation and analytic checks can run on CPU. Full training
+and sampling experiments benefit from a compatible GPU; runtime depends on hardware.
 
 ---
 
@@ -17,7 +16,7 @@ to exist before anything runs:
 
 | | what | how you get it | size |
 |---|---|---|---|
-| **code** | this repository | `git clone` | 30 MB |
+| **code** | this repository | `git clone` | varies by revision |
 | **QM9 data** | the molecules | step 3 — download + parse | 430 MB |
 | **weights** | our FM and VP generators and predictors | already in `weights/` | 40.5 MB |
 
@@ -30,8 +29,8 @@ Only TFG's base model is a download, and only if you work on that experiment.
 ## 1. Clone and make an environment
 
 ```bash
-git clone https://github.com/Henry1145141919810/cis6270-project1-group2.git
-cd cis6270-project1-group2
+git clone https://github.com/Henry1145141919810/Batch-Dispersion-Guidance-in-Flow-Matching.git
+cd Batch-Dispersion-Guidance-in-Flow-Matching
 
 python -m venv .venv
 source .venv/bin/activate            # Windows: .\.venv\Scripts\activate
